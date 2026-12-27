@@ -10,8 +10,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python-version: ["3.9", "3.12"]
+        include:
+          - os: ubuntu-22.04
+            python-version: "3.9"
+          - os: ubuntu-22.04
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.9"
+          - os: windows-latest
+            python-version: "3.12"
 
     runs-on: ${{ matrix.os }}
 
@@ -33,4 +40,13 @@ jobs:
 
       - name: Run test suite
         working-directory: ai-project-memory/scripts
-        run: python -B -X utf8 selftest.py
+        run: |
+          set +e
+          python -B -X utf8 selftest.py > "$RUNNER_TEMP/selftest.log" 2>&1
+          rc=$?
+          tail -n 12 "$RUNNER_TEMP/selftest.log"
+          # Surface every failing test as an annotation so it is visible from the checks API.
+          grep -E "^(ERROR|FAIL): " "$RUNNER_TEMP/selftest.log" | sort -u | while read -r line; do
+            echo "::error title=selftest::$line"
+          done
+          exit $rc
