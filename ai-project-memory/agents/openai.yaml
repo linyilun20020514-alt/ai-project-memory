@@ -1,0 +1,6 @@
+interface:
+  display_name: "项目记忆 · 继续工作"
+  short_description: "保存项目断点，让下一个 Agent 从上次核实的位置继续。"
+  default_prompt: "请用 $ai-project-memory 查看当前项目的断点，核实关键文件和约束后继续我已授权的任务。只问进度时只回答。"
+policy:
+  allow_implicit_invocation: true

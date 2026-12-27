@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 本地项目记忆（由 skill 在使用者项目中生成，不属于本仓库）
+工作区索引/

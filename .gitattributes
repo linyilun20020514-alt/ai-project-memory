@@ -1,0 +1,5 @@
+# release.json records SHA-256 of the exact bytes of every skill file.
+# scripts/test_session330.py is stored with CRLF in the 3.4.0 package and its
+# manifest hash is over those CRLF bytes, so Git must not normalize any EOL
+# in this repository; otherwise `scripts/release.py verify` fails after clone.
+* -text
