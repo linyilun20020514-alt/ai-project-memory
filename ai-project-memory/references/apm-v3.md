@@ -1,6 +1,6 @@
-# 统一入口、分层与安全恢复（3.4.0）
+# 统一入口、分层与安全恢复（3.4.1）
 
-`scripts/apm.py` 是 3.4.0（兼容 3.3.x）的轻量统一入口；`scripts/memory.py` 及其高级子命令继续作为同一格式 3 引擎使用。没有第二份权威数据库：原始 append-only 日志、回执、分段容器仍是唯一事实来源，v3 只增加只读投影、分支标签、身份侧车、校验备份和加性迁移副本。
+`scripts/apm.py` 是 3.4.1（兼容 3.3.x/3.4.0）的轻量统一入口；`scripts/memory.py` 及其高级子命令继续作为同一格式 3 引擎使用。没有第二份权威数据库：原始 append-only 日志、回执、分段容器仍是唯一事实来源，v3 只增加只读投影、分支标签、身份侧车、校验备份和加性迁移副本。
 
 日常先读[换 Agent 继续](session.md)。enable / disable 管理本项目指引，start 只读核对已保存状态，note 复用 start 返回的保存凭据。
 
@@ -103,3 +103,8 @@
 - 修复 `continuity.resume` 的 `v3_workspace` 泄漏与无阶段任务的裁剪顺序；`note --task` 真正生效；`start` 在异常状态下不再泄漏 `awaiting_user=True`，纯旧档项目不再误报 `needs_init`。
 - 新增 `disable` 命令（与 `enable` 对称，支持 `--guide` 扩展白名单 `GEMINI.md`、`--dry-run`），只移除完整未改写的受管区块。
 - `init` 可续完残留 `initializing.json` 的中断初始化；`compact --apply` 会带上 `v3-identity.json`、`v3-migration.json` 与 `confirmed-branches/`；`handoff --output` 拒绝写入 `工作区索引/`。
+
+## 3.4.1 变更摘要
+- 测试修复：`test_optimized` 的两个用例在 Windows 上把 `tempfile.gettempdir()` 返回的 8.3 短路径（例如 GitHub Actions 的 Windows runner 会把 `TEMP` 设成带 `~1` 的短名目录）直接当作项目路径，未做规范化而触发「路径越界」；现统一 `.resolve()`（GitHub Actions Windows runner 的 `TEMP` 就是短路径）。
+- 测试修复：`test_resilience` 中 6 个把超过 512 字节的 TEMP 目录用于 SQLite 的用例改为仅在 Windows 运行（`windows_long_path`）——它们覆盖的是 Windows 扩展路径（`\\?\`）与 `win32-longpath` 回退，SQLite 的 Unix VFS 将数据库路径上限硬编码为 512 字节（`MAX_PATHNAME`），POSIX 上无法成立。`test_database_temp_long_ascii` 仍全平台运行。
+- 其余无行为变更；记录格式、回执、容器与 3.4.0 完全一致。

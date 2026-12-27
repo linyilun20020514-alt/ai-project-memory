@@ -189,7 +189,9 @@ class SecretFilterTests(unittest.TestCase):
 class FastReadV2Tests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
-        self.tmp = Path(self._tmp.name)
+        # Resolve 8.3 short names (e.g. C://Users//RUNNER~1//...) on Windows: the
+        # engine only accepts canonical paths, and a GitHub runner sets TEMP to one.
+        self.tmp = Path(self._tmp.name).resolve()
         self.env_keys = ("AWM_CACHE_DIR", "AWM_VAULT_DIR", "AWM_PROTECTION_HOME")
         self.saved_env = {k: os.environ.pop(k, None) for k in self.env_keys}
 
@@ -320,7 +322,7 @@ class FastReadV2Tests(unittest.TestCase):
 class GitFastPathTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
-        self.tmp = Path(self._tmp.name)
+        self.tmp = Path(self._tmp.name).resolve()
         self.saved = {}
         for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_NAMESPACE"):
             self.saved[k] = os.environ.pop(k, None)

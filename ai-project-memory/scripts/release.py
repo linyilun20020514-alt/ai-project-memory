@@ -77,7 +77,7 @@ WHITELIST+=('scripts/session.py','scripts/test_session330.py','references/sessio
 V330=WHITELIST
 V331=WHITELIST
 def manifest(version):
-    if version in ('3.4.0','3.3.2','3.3.1'):
+    if version in ('3.4.1','3.4.0','3.3.2','3.3.1'):
         return WHITELIST
     if version=='3.3.0':
         return V330
@@ -159,7 +159,7 @@ def validate(files,meta):
     main=files['SKILL.md'].decode('utf8')
     check(main.startswith('---\nname: '+NAME+'\ndescription: ') and len(main.splitlines())<500,'入口格式异常')
     check('统一版本 '+meta['version'] in main,'入口版本不符')
-    if meta['version'] in ('2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','3.0.0','3.0.1','3.1.0','3.2.0','3.2.1','3.3.0','3.3.1','3.3.2','3.4.0'):
+    if meta['version'] in ('2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','3.0.0','3.0.1','3.1.0','3.2.0','3.2.1','3.3.0','3.3.1','3.3.2','3.4.0','3.4.1'):
         check('  version: "'+meta['version']+'"' in main.split('\n---\n',1)[0],'入口元数据版本不符')
         for ref in ('save','cache','storage'):
             check(any(meta['version'] in line for line in files['references/'+ref+'.md'].decode().splitlines()[:6]),'指南版本不符 '+ref)
@@ -177,7 +177,7 @@ def validate(files,meta):
             compile(data,name,'exec')
         if name.endswith('.json'):
             json.loads(data)
-        if name.endswith('.md') and meta['version'] in ('2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','3.0.0','3.0.1','3.1.0','3.2.0','3.2.1','3.3.0','3.3.1','3.3.2','3.4.0'):
+        if name.endswith('.md') and meta['version'] in ('2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','3.0.0','3.0.1','3.1.0','3.2.0','3.2.1','3.3.0','3.3.1','3.3.2','3.4.0','3.4.1'):
             text=data.decode('utf8')
             for dest in re.findall(r'\]\(([^)]+)\)',text):
                 if not dest.startswith(('https://','http://','#')):
@@ -196,7 +196,7 @@ def freeze(a):
         check(old['version']==a.previous and old['version']!=a.version,'请只在候选副本中明确前一版本，禁止同版覆盖')
 
     meta=dict(name=NAME,version=a.version,previous=a.previous,reason=a.reason,record_format=a.record_format,
-               compatible_legacy=['ai-project-memory 3.3.2 / format 3 and container 4','ai-project-memory 3.3.1 / format 3 and container 4','ai-project-memory 3.3.0 / format 3 and container 4','ai-project-memory 3.2.1 / format 3 and container 4','ai-project-memory 3.2.0 / format 3 and container 4','ai-project-memory 3.1.0 / format 3 and container 4','ai-project-memory 3.0.1 / format 3 and container 4','ai-project-memory 3.0.0 / format 3 and container 4','ai-project-memory 2.2.7 / format 3 and container 4','ai-project-memory 2.2.6 / format 3 and container 4','ai-project-memory 2.2.5 / format 3 and container 4','ai-project-memory 2.2.4 / format 3 and container 4','ai-project-memory 2.2.3 / format 3 and container 4','ai-project-memory 2.2.2 / format 3 and container 4','ai-project-memory 2.2.1 / format 3 and container 4','ai-project-memory 2.2.0 / format 3 and container 4','ai-project-memory 2.1.1 / format 3 and container 4','ai-project-memory 2.1.0 / format 3 and container 4','ai-project-memory 2.0.0 / format 3 and container 4','ai-project-memory 1.9.2 / format 3','ai-project-memory 1.9.1 / format 3','ai-project-memory 1.9.0 / format 3','ai-project-memory 1.8.0 / format 3','ai-project-memory 1.7.0 / format 3','ai-project-memory 1.6.0 / format 3','ai-project-memory 1.5.0 / format 3','ai-workflow-memory 1.4.4 / format 3','V2.0','001','H'],hashes={n:digest(b) for n,b in files.items()})
+               compatible_legacy=['ai-project-memory 3.4.0 / format 3 and container 4','ai-project-memory 3.3.2 / format 3 and container 4','ai-project-memory 3.3.1 / format 3 and container 4','ai-project-memory 3.3.0 / format 3 and container 4','ai-project-memory 3.2.1 / format 3 and container 4','ai-project-memory 3.2.0 / format 3 and container 4','ai-project-memory 3.1.0 / format 3 and container 4','ai-project-memory 3.0.1 / format 3 and container 4','ai-project-memory 3.0.0 / format 3 and container 4','ai-project-memory 2.2.7 / format 3 and container 4','ai-project-memory 2.2.6 / format 3 and container 4','ai-project-memory 2.2.5 / format 3 and container 4','ai-project-memory 2.2.4 / format 3 and container 4','ai-project-memory 2.2.3 / format 3 and container 4','ai-project-memory 2.2.2 / format 3 and container 4','ai-project-memory 2.2.1 / format 3 and container 4','ai-project-memory 2.2.0 / format 3 and container 4','ai-project-memory 2.1.1 / format 3 and container 4','ai-project-memory 2.1.0 / format 3 and container 4','ai-project-memory 2.0.0 / format 3 and container 4','ai-project-memory 1.9.2 / format 3','ai-project-memory 1.9.1 / format 3','ai-project-memory 1.9.0 / format 3','ai-project-memory 1.8.0 / format 3','ai-project-memory 1.7.0 / format 3','ai-project-memory 1.6.0 / format 3','ai-project-memory 1.5.0 / format 3','ai-workflow-memory 1.4.4 / format 3','V2.0','001','H'],hashes={n:digest(b) for n,b in files.items()})
     validate(files,meta)
     raw=(json.dumps(meta,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
     if old:

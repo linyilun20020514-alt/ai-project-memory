@@ -19,7 +19,7 @@ import sys
 import time
 from datetime import datetime
 
-SKILL = '3.4.0'
+SKILL = '3.4.1'
 FORMAT = 3
 INDEX = '工作区索引'
 HISTORY = INDEX + '/历史'

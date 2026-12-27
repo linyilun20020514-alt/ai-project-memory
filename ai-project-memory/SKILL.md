@@ -2,12 +2,12 @@
 name: ai-project-memory
 description: 在已明确的项目里接手上一个 Agent 的工作、继续上次任务、查看进度、保存断点、记录决定、交接、备份或检查项目记忆。用户说“开启项目记忆”“记一下进度”“换个 Agent 接着做”时使用。已启用的项目中，“继续”或有实质进展时也使用。普通闲聊、翻译、讨论 Skill 和单纯保存业务文件不触发写记忆。Resume or hand off a project across agents, save a verified checkpoint, or inspect local project history.
 metadata:
-  version: "3.4.0"
+  version: "3.4.1"
 ---
 
 # 项目记忆
 
-统一版本 3.4.0 · 本地格式 3，兼容分段容器 4。使用用户的语言。让用户说工作目标，自己处理命令和记录。除失败、风险或用户询问外，别展示 JSON、内部编号和例行操作。
+统一版本 3.4.1 · 本地格式 3，兼容分段容器 4。使用用户的语言。让用户说工作目标，自己处理命令和记录。除失败、风险或用户询问外，别展示 JSON、内部编号和例行操作。
 
 ## 日常接手
 

@@ -26,7 +26,7 @@ import memory as m
 import workflow as wf
 
 
-VERSION = "3.4.0"
+VERSION = "3.4.1"
 BRANCH_MAP = m.SYS + "/confirmed-branches"
 IDENTITY_REL = m.SYS + "/v3-identity.json"
 MIGRATION_REL = m.SYS + "/v3-migration.json"

@@ -17,6 +17,14 @@ import test_guard
 
 
 
+# memory.database_temp() extends Windows long paths (extended prefix) and falls back to
+# SQLite's win32-longpath VFS. SQLite's Unix VFS caps database paths at 512 bytes
+# (#define MAX_PATHNAME), so a >512-byte TEMP cannot hold a database on POSIX.
+windows_long_path = unittest.skipUnless(
+    os.name == 'nt',
+    'Windows extended-path TEMP coverage (SQLite Unix VFS limits paths to 512 bytes)')
+
+
 def synth_workspace_rows(project,count):
     """Synthetic segmented rows that all carry details.v3_workspace."""
     chain='0'*64
@@ -228,14 +236,17 @@ class ResilienceTests(unittest.TestCase):
         self.assertTrue(row['match'])
         self.assertEqual(row['directory'],str(dest/release.NAME))
 
+    @windows_long_path
     def test_long_database_temp(self):
         self.check_database_temp(self.deep_parent())
 
+    @windows_long_path
     def test_database_temp_long_utf8(self):
         # A long ASCII sandbox prefix can keep the original fixture within
         # SQLite's default VFS budget. Force the byte length independently.
         self.check_database_temp(self.deep_parent(min_bytes=1100))
 
+    @windows_long_path
     def test_database_temp_already_extended(self):
         parent=self.deep_parent(min_bytes=1100)
         self.check_database_temp(m.native(parent,force=True))
@@ -243,12 +254,15 @@ class ResilienceTests(unittest.TestCase):
     def test_database_temp_long_ascii(self):
         self.check_database_temp(self.deep_parent('abc'))
 
+    @windows_long_path
     def test_database_temp_long_chinese(self):
         self.check_database_temp(self.deep_parent('纯中文'))
 
+    @windows_long_path
     def test_database_temp_chinese_utf8(self):
         self.check_database_temp(self.deep_parent('纯中文',1100))
 
+    @windows_long_path
     def test_database_temp_ascii_utf8(self):
         self.check_database_temp(self.deep_parent('abc',1100))
 
