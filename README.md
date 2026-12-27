@@ -4,7 +4,7 @@
 
 一个给 AI Agent 用的**项目记忆**技能（Agent Skill）。它把「做到哪、验证了什么、还剩什么、下一步做什么」写成可校验的本地记录，换会话、换模型、换工具都能接着干；它不是聊天记录备份，也不是知识库。
 
-[English](./README.en.md) · [MIT License](./LICENSE) · 版本 3.4.0 · 要求 Python 3.9+，纯标准库
+[English](./README.en.md) · [MIT License](./LICENSE) · 版本 3.4.1 · 要求 Python 3.9+，纯标准库
 
 ---
 
@@ -90,7 +90,7 @@ git clone https://github.com/linyilun20020514-alt/ai-project-memory.git
 ```bash
 # 0. 校验技能文件完整（可选但建议）
 python -B -X utf8 "$SKILL_DIR/scripts/release.py" verify
-# -> verified 3.4.0 43
+# -> verified 3.4.1 43
 
 # 1. 首次初始化项目记忆（仅空项目需要，一次即可）
 python -B -X utf8 "$SKILL_DIR/scripts/apm.py" init --project "$ROOT"
@@ -160,7 +160,7 @@ python -B -X utf8 "$SKILL_DIR/scripts/apm.py" disable --project "$ROOT"   # 对�
 ```text
 <你的项目>/
 └── 工作区索引/
-    ├── 续接规则-3.4.0.md          ← 给 Agent 看的存档结构说明
+    ├── 续接规则-3.4.1.md          ← 给 Agent 看的存档结构说明
     ├── 历史/                      ← 记录（H*.md 或分段容器）
     └── AWM/
         ├── project.json           ← 项目身份（随机 ID）与提交头
@@ -180,13 +180,13 @@ python -B -X utf8 scripts/selftest.py
 
 - 共 **389** 个测试，覆盖记录格式、哈希链、回执、故障注入、Windows ACL、缓存、分支身份、旧版修复等。
 - 全量约 7–8 分钟（Windows 本机参考）；单模块可用 `python -B -X utf8 -m unittest test_guard`。
-- 已知环境相关：`test_resilience` 中有 3 个「超长 UTF-8 路径」用例在部分 Windows 环境的 `TEMP` 下，整类运行时会在清理阶段报 `WinError 145`（单独运行可通过），属环境/清理问题，不影响功能。
+- 跨平台：CI 在 Ubuntu 22.04 与 Windows 上、Python 3.9 与 3.12 组合运行（见 `.github/workflows/verify.yml`）。6 个把超过 512 字节的 `TEMP` 用于 SQLite 的长路径用例仅 Windows 运行（SQLite 的 Unix VFS 将数据库路径上限硬编码为 512 字节）；`test_database_temp_long_ascii` 仍全平台运行。
 
 ## 兼容性
 
 - **运行时**：Python 3.9+，仅标准库，无第三方依赖；Windows / macOS / Linux。
 - **宿主**：遵循 Agent Skills 规范的工具（Claude Code、Codex、WorkBuddy 等）；`agents/openai.yaml` 提供界面元数据。
-- **版本**：当前 3.4.0，兼容 1.5.0 起的旧记录格式（数据格式 3 / 容器 4），详细见 [`assets/release.json`](./ai-project-memory/assets/release.json)。
+- **版本**：当前 3.4.1，兼容 1.5.0 起的旧记录格式（数据格式 3 / 容器 4），详细见 [`assets/release.json`](./ai-project-memory/assets/release.json)。
 - **Git**：只做只读查询（`symbolic-ref` / `rev-parse` / `for-each-ref` / `ls-files`）；不会执行 `git add/commit/push`，也不会创建仓库。
 
 ## 目录结构

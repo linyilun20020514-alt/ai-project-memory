@@ -4,7 +4,7 @@
 
 An **Agent Skill** that gives AI coding agents durable, verifiable *project memory*: what was done, what was verified, what is left, and the next step. Survive session loss, model switches and tool switches. It is not a chat-transcript backup and not a knowledge base.
 
-[中文](./README.md) · [MIT License](./LICENSE) · v3.4.0 · Python 3.9+ · stdlib only
+[中文](./README.md) · [MIT License](./LICENSE) · v3.4.1 · Python 3.9+ · stdlib only
 
 ## What it solves
 
@@ -68,7 +68,7 @@ Copy the `ai-project-memory/` directory from this repo into your host's skills d
 Let `SKILL_DIR` be the installed skill and `ROOT` your project root (absolute path).
 
 ```bash
-python -B -X utf8 "$SKILL_DIR/scripts/release.py" verify      # verified 3.4.0 43
+python -B -X utf8 "$SKILL_DIR/scripts/release.py" verify      # verified 3.4.1 43
 python -B -X utf8 "$SKILL_DIR/scripts/apm.py" init --project "$ROOT"
 python -B -X utf8 "$SKILL_DIR/scripts/apm.py" start --project "$ROOT" --brief
 python -B -X utf8 "$SKILL_DIR/scripts/apm.py" note --project "$ROOT" --req-json request.json
@@ -103,7 +103,7 @@ Memory lives **inside your project** under `工作区索引/` (local plaintext, 
 ```text
 <your project>/
 └── 工作区索引/
-    ├── 续接规则-3.4.0.md          ← archival rules for the agent
+    ├── 续接规则-3.4.1.md          ← archival rules for the agent
     ├── 历史/                      ← records (H*.md or segmented container)
     └── AWM/                       ← project.json, v3-identity.json, segments/ …
 ```
@@ -117,13 +117,13 @@ cd ai-project-memory
 python -B -X utf8 scripts/selftest.py
 ```
 
-389 tests cover record format, hash chain, receipts, fault injection, Windows ACLs, cache, branch identity and legacy repair. Full run takes ~7–8 min on Windows; single modules via `cd scripts && python -B -X utf8 -m unittest test_guard`. Known environment quirk: three long-UTF-8-path tests in `test_resilience` can fail on cleanup (`WinError 145`) when the whole class runs under some Windows `TEMP` setups; they pass individually.
+389 tests cover record format, hash chain, receipts, fault injection, Windows ACLs, cache, branch identity and legacy repair. Full run takes ~7–8 min on Windows; single modules via `cd scripts && python -B -X utf8 -m unittest test_guard`. CI runs on Ubuntu 22.04 and Windows with Python 3.9 and 3.12. Six >512-byte `TEMP` cases are Windows-only (SQLite's Unix VFS caps database paths at 512 bytes); `test_database_temp_long_ascii` still runs everywhere.
 
 ## Compatibility
 
 - Python 3.9+, stdlib only; Windows / macOS / Linux.
 - Works with Agent Skills-compatible hosts (Claude Code, Codex, WorkBuddy, …).
-- Version 3.4.0; reads legacy records from 1.5.0 onward (format 3 / container 4).
+- Version 3.4.1; reads legacy records from 1.5.0 onward (format 3 / container 4).
 - Git usage is read-only (`symbolic-ref` / `rev-parse` / `for-each-ref` / `ls-files`); it never runs `git add/commit/push`.
 
 ## Repository layout
