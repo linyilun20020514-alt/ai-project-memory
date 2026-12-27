@@ -1,0 +1,76 @@
+name: debug-longpath
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce refresh() failure and annotate traceback
+        working-directory: ai-project-memory/scripts
+        run: |
+          set +e
+          python -B -X utf8 - <<'PY' > "$RUNNER_TEMP/probe.log" 2>&1
+          import os, sys, io, shutil, tempfile, traceback
+          sys.path.insert(0, '.')
+          import memory as m, archive, stress, test_guard
+
+          t = test_guard.GuardTests('test_forbidden_dry_run_never_writes')
+          t.setUp()
+          home = t.home
+          deep = home / 'long-test'
+          deep.mkdir()
+          unit = '路径🚀'
+          parent = deep
+          while len(str(parent)) < 330:
+              parent = parent / (unit * 14)
+              m.native(parent).mkdir()
+          print('deep path str len', len(str(parent)), 'bytes', len(str(parent).encode()))
+
+          # Now reproduce what refresh() does with tempfile.tempdir patched.
+          old = tempfile.tempdir
+          tempfile.tempdir = str(parent)
+          try:
+              tmpdir = m.database_temp()
+              print('database_temp ok:', tmpdir)
+              try:
+                  path = m.Path(tmpdir.name) / 'view.db'
+                  path.write_bytes(b'hello')
+                  print('write ok')
+                  import contextlib
+                  with contextlib.closing(m.database_connection(path)) as db:
+                      db.execute('CREATE TABLE tasks(task TEXT PRIMARY KEY, pos INTEGER, focus INTEGER)')
+                      db.commit()
+                  print('sqlite ok')
+              except Exception:
+                  traceback.print_exc()
+              finally:
+                  tmpdir.cleanup()
+          except Exception:
+              traceback.print_exc()
+          finally:
+              tempfile.tempdir = old
+
+          # Also run archive.refresh directly and print why it fails.
+          try:
+              os.environ.pop('AWM_CACHE_DIR', None)
+              root = t.home / '项目'
+              root.mkdir()
+              m.quick_save(root, stress.request(m.scan(root)['base'], 1))
+              print('quick_save ok')
+          except Exception:
+              traceback.print_exc()
+          PY
+          while IFS= read -r line; do
+            echo "::error title=probe::$line"
+          done < "$RUNNER_TEMP/probe.log"
